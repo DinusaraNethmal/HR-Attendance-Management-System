@@ -155,3 +155,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+Diagrams/Hr attendence.png
+System-Design;/Hr attendence.png
+System-Design;/Database-Schema.drawio.png
+LessTaxi_Software_Engineer_Trainee_Technical_Assignment.pdf
+Documentation/02-Functional-Requirements.md
+Documentation/03-Non-Functional-Requirements.md
+Documentation/04-Use-Cases.md
+Documentation/05-Business-Rules.md
+Documentation/06-Project-Scope.md
+System-Design/Hr attendence.png
+System-Design/Database-Schema.drawio.png

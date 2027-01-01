@@ -24,6 +24,7 @@ function EmployeeManagementPage() {
   const { token } = useAuth()
   const [employees, setEmployees] = useState([])
   const [search, setSearch] = useState('')
+  const [departmentFilter, setDepartmentFilter] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [modalState, setModalState] = useState({
@@ -39,17 +40,17 @@ function EmployeeManagementPage() {
     setError('')
 
     try {
-      const response = await getEmployees(token, search)
+      const response = await getEmployees(token)
       setEmployees(response.employees || [])
     } catch (requestError) {
       setError(requestError.message || 'Unable to load employees.')
     } finally {
       setIsLoading(false)
     }
-  }, [search, token])
+  }, [token])
 
   useEffect(() => {
-    const timeout = window.setTimeout(loadEmployees, 250)
+    const timeout = window.setTimeout(loadEmployees, 0)
     return () => window.clearTimeout(timeout)
   }, [loadEmployees])
 
@@ -62,6 +63,29 @@ function EmployeeManagementPage() {
       inactive: employees.length - active,
     }
   }, [employees])
+
+  const departments = useMemo(
+    () =>
+      [...new Set(employees.map((employee) => employee.department).filter(Boolean))]
+        .sort((left, right) => left.localeCompare(right)),
+    [employees],
+  )
+
+  const filteredEmployees = useMemo(() => {
+    const query = search.trim().toLowerCase()
+
+    return employees.filter((employee) => {
+      const matchesSearch =
+        !query ||
+        employee.fullName?.toLowerCase().includes(query) ||
+        employee.employeeId?.toLowerCase().includes(query)
+      const matchesDepartment =
+        !departmentFilter ||
+        employee.department === departmentFilter
+
+      return matchesSearch && matchesDepartment
+    })
+  }, [departmentFilter, employees, search])
 
   const openCreateModal = () => {
     setTemporaryPassword('')
@@ -168,26 +192,55 @@ function EmployeeManagementPage() {
       </section>
 
       <section className="card overflow-hidden p-0">
-        <div className="flex flex-col gap-4 border-b border-slate/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col gap-4 border-b border-slate/10 p-5 sm:p-6">
           <div>
             <h3 className="text-lg font-semibold text-navy">Employees</h3>
             <p className="mt-1 text-sm text-muted-text">
               Search and manage employee accounts.
             </p>
           </div>
-          <div className="relative w-full sm:max-w-xs">
-            <svg viewBox="0 0 24 24" fill="none" className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-text" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
-              <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search by name"
-              aria-label="Search employees by name"
-              className="form-input pl-10 text-navy bg-white border-slate/20 placeholder:text-muted-text/70"
-            />
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px_auto]">
+            <div className="relative">
+              <svg viewBox="0 0 24 24" fill="none" className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-text" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
+                <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search by name or employee ID"
+                aria-label="Search employees by name or employee ID"
+                className="form-input pl-10 text-navy bg-white border-slate/20 placeholder:text-muted-text/70"
+              />
+            </div>
+
+            <select
+              value={departmentFilter}
+              onChange={(event) => setDepartmentFilter(event.target.value)}
+              aria-label="Filter employees by department"
+              className="form-input text-navy bg-white border-slate/20"
+            >
+              <option value="">All departments</option>
+              {departments.map((department) => (
+                <option key={department} value={department}>
+                  {department}
+                </option>
+              ))}
+            </select>
+
+            {(search || departmentFilter) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('')
+                  setDepartmentFilter('')
+                }}
+                className="btn btn-secondary"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
         </div>
 
@@ -206,11 +259,13 @@ function EmployeeManagementPage() {
               <div key={item} className="h-14 animate-pulse rounded-lg bg-slate/10" />
             ))}
           </div>
-        ) : employees.length === 0 ? (
+        ) : filteredEmployees.length === 0 ? (
           <div className="px-6 py-14 text-center">
             <p className="font-medium text-navy">No employees found</p>
             <p className="mt-1 text-sm text-muted-text">
-              {search ? 'Try a different search term.' : 'Create your first employee account.'}
+              {search || departmentFilter
+                ? 'Try a different search term or department.'
+                : 'Create your first employee account.'}
             </p>
           </div>
         ) : (
@@ -229,7 +284,7 @@ function EmployeeManagementPage() {
                 </tr>
               </thead>
               <tbody>
-                {employees.map((employee) => (
+                {filteredEmployees.map((employee) => (
                   <tr key={employee._id}>
                     <td className="font-medium text-navy">{employee.employeeId}</td>
                     <td className="font-medium text-navy">{employee.fullName}</td>

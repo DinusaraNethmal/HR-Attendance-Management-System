@@ -1,20 +1,13 @@
-import useAuth from '../context/useAuth'
-
 function PlaceholderDashboard({ title }) {
-  const { user, logout } = useAuth()
-
   return (
-    <main className="min-h-screen bg-background p-8">
-      <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow-sm">
-        <h1 className="page-title">{title}</h1>
+    <section className="card">
+      <div className="page-heading">
+        <h2 className="page-title">{title}</h2>
         <p className="page-description">
-          Signed in as {user?.fullName} ({user?.role})
+          This page is ready for dashboard content.
         </p>
-        <button type="button" onClick={logout} className="btn btn-secondary mt-6">
-          Sign out
-        </button>
       </div>
-    </main>
+    </section>
   )
 }
 

@@ -4,6 +4,9 @@ import ChangePasswordPage from './pages/ChangePasswordPage'
 import PlaceholderDashboard from './pages/PlaceholderDashboard'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import PasswordRequiredRoute from './components/auth/PasswordRequiredRoute'
+import DashboardLayout from './components/dashboard/DashboardLayout'
+import AdminDashboardPage from './pages/AdminDashboardPage'
+import EmployeeManagementPage from './pages/EmployeeManagementPage'
 import useAuth from './context/useAuth'
 
 function App() {
@@ -35,17 +38,37 @@ function App() {
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-        <Route
-          path="/admin/dashboard"
-          element={<PlaceholderDashboard title="Admin Dashboard" />}
-        />
+        <Route element={<DashboardLayout />}>
+          <Route
+            path="/admin/dashboard"
+            element={<AdminDashboardPage />}
+          />
+          <Route
+            path="/admin/employees"
+            element={<EmployeeManagementPage />}
+          />
+          <Route
+            path="/admin/reports"
+            element={<PlaceholderDashboard title="Attendance Reports" />}
+          />
+        </Route>
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['employee']} />}>
-        <Route
-          path="/employee/dashboard"
-          element={<PlaceholderDashboard title="Employee Dashboard" />}
-        />
+        <Route element={<DashboardLayout />}>
+          <Route
+            path="/employee/dashboard"
+            element={<PlaceholderDashboard title="Employee Dashboard" />}
+          />
+          <Route
+            path="/employee/attendance"
+            element={<PlaceholderDashboard title="My Attendance" />}
+          />
+          <Route
+            path="/employee/history"
+            element={<PlaceholderDashboard title="Attendance History" />}
+          />
+        </Route>
       </Route>
 
       <Route path="/" element={<Navigate to="/login" replace />} />

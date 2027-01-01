@@ -65,3 +65,10 @@ export async function deactivateEmployee(token, id) {
     method: 'PATCH',
   })
 }
+
+export async function getAttendanceReport(token, employeeId, month) {
+  return employeeRequest(
+    `/reports/attendance?employeeId=${encodeURIComponent(employeeId)}&month=${encodeURIComponent(month)}`,
+    token,
+  )
+}

@@ -7,6 +7,7 @@ import PasswordRequiredRoute from './components/auth/PasswordRequiredRoute'
 import DashboardLayout from './components/dashboard/DashboardLayout'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import EmployeeManagementPage from './pages/EmployeeManagementPage'
+import AttendanceReportsPage from './pages/AttendanceReportsPage'
 import useAuth from './context/useAuth'
 
 function App() {
@@ -49,7 +50,7 @@ function App() {
           />
           <Route
             path="/admin/reports"
-            element={<PlaceholderDashboard title="Attendance Reports" />}
+            element={<AttendanceReportsPage />}
           />
         </Route>
       </Route>

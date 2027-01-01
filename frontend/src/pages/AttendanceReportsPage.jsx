@@ -59,6 +59,8 @@ function AttendanceReportsPage() {
   const { token } = useAuth()
   const [employees, setEmployees] = useState([])
   const [employeeId, setEmployeeId] = useState('')
+  const [employeeSearch, setEmployeeSearch] = useState('')
+  const [isEmployeeMenuOpen, setIsEmployeeMenuOpen] = useState(false)
   const [month, setMonth] = useState(getCurrentMonth())
   const [report, setReport] = useState(null)
   const [isLoadingEmployees, setIsLoadingEmployees] = useState(true)
@@ -102,6 +104,22 @@ function AttendanceReportsPage() {
     [report],
   )
 
+  const selectedEmployee = employees.find(
+    (employee) => employee._id === employeeId,
+  )
+
+  const filteredEmployees = useMemo(() => {
+    const query = employeeSearch.trim().toLowerCase()
+
+    if (!query) return employees
+
+    return employees.filter((employee) =>
+      `${employee.fullName} ${employee.employeeId}`
+        .toLowerCase()
+        .includes(query),
+    )
+  }, [employeeSearch, employees])
+
   const handleGenerate = async (event) => {
     event.preventDefault()
     setError('')
@@ -131,6 +149,8 @@ function AttendanceReportsPage() {
 
   const handleClear = () => {
     setEmployeeId('')
+    setEmployeeSearch('')
+    setIsEmployeeMenuOpen(false)
     setMonth(getCurrentMonth())
     setReport(null)
     setError('')
@@ -192,23 +212,69 @@ function AttendanceReportsPage() {
       <section className="card">
         <form onSubmit={handleGenerate} noValidate>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px_auto] lg:items-end">
-            <label>
+            <label className="relative">
               <span className="form-label text-slate">Employee</span>
-              <select
-                value={employeeId}
-                onChange={(event) => setEmployeeId(event.target.value)}
+              <input
+                type="text"
+                value={employeeSearch}
+                onFocus={() => setIsEmployeeMenuOpen(true)}
+                onBlur={() => setIsEmployeeMenuOpen(false)}
+                onChange={(event) => {
+                  setEmployeeSearch(event.target.value)
+                  setEmployeeId('')
+                  setIsEmployeeMenuOpen(true)
+                }}
                 disabled={isLoadingEmployees}
-                className="form-input text-navy bg-white border-slate/20"
-              >
-                <option value="">
-                  {isLoadingEmployees ? 'Loading employees...' : 'Select an employee'}
-                </option>
-                {employees.map((employee) => (
-                  <option key={employee._id} value={employee._id}>
-                    {employee.fullName} — {employee.employeeId}
-                  </option>
-                ))}
-              </select>
+                placeholder={isLoadingEmployees ? 'Loading employees...' : 'Type a name or employee ID'}
+                autoComplete="off"
+                className="form-input text-navy bg-white border-slate/20 placeholder:text-muted-text/70"
+              />
+
+              {selectedEmployee && employeeSearch === `${selectedEmployee.fullName} — ${selectedEmployee.employeeId}` && (
+                <span className="pointer-events-none absolute right-3 top-[42px] text-success">✓</span>
+              )}
+
+              {isEmployeeMenuOpen && !isLoadingEmployees && (
+                <div className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-slate/10 bg-white py-2 shadow-xl">
+                  {filteredEmployees.length === 0 ? (
+                    <p className="px-4 py-3 text-sm text-muted-text">
+                      No matching employees
+                    </p>
+                  ) : (
+                    filteredEmployees.map((employee) => (
+                      <button
+                        key={employee._id}
+                        type="button"
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => {
+                          setEmployeeId(employee._id)
+                          setEmployeeSearch(
+                            `${employee.fullName} — ${employee.employeeId}`,
+                          )
+                          setIsEmployeeMenuOpen(false)
+                        }}
+                        className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition hover:bg-background ${
+                          employee._id === employeeId
+                            ? 'bg-primary-teal/10 text-primary-teal'
+                            : 'text-slate'
+                        }`}
+                      >
+                        <span>
+                          <span className="block font-medium text-navy">
+                            {employee.fullName}
+                          </span>
+                          <span className="text-xs text-muted-text">
+                            {employee.employeeId}
+                          </span>
+                        </span>
+                        {employee._id === employeeId && (
+                          <span className="text-primary-teal">✓</span>
+                        )}
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
             </label>
 
             <label>

@@ -52,23 +52,23 @@ function NavIcon({ name }) {
   )
 }
 
-function SidebarNavItem({ item, onNavigate }) {
+function SidebarNavItem({ item, isCollapsed, onNavigate }) {
   return (
     <NavLink
       to={item.path}
       onClick={onNavigate}
       className={({ isActive }) =>
-        `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 ${
+        `group flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 ${
           isActive
             ? 'bg-primary-teal text-white shadow-lg shadow-primary-teal/20'
             : 'text-slate-300 hover:bg-white/10 hover:text-white'
-        }`
+        } ${isCollapsed ? 'justify-center' : 'gap-3'}`
       }
     >
       <span className="shrink-0">
         <NavIcon name={item.icon} />
       </span>
-      <span>{item.label}</span>
+      <span className={isCollapsed ? 'hidden' : ''}>{item.label}</span>
     </NavLink>
   )
 }

@@ -6,6 +6,7 @@ import Topbar from './Topbar'
 
 function DashboardLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
   const location = useLocation()
   const title = pageTitles[location.pathname] || 'Dashboard'
 
@@ -13,10 +14,12 @@ function DashboardLayout() {
     <div className="min-h-screen bg-background">
       <Sidebar
         isOpen={isSidebarOpen}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
         onClose={() => setIsSidebarOpen(false)}
       />
 
-      <div className="min-w-0 lg:pl-72">
+      <div className={`min-w-0 transition-[padding] duration-300 ${isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-72'}`}>
         <Topbar
           title={title}
           onMenuClick={() => setIsSidebarOpen(true)}

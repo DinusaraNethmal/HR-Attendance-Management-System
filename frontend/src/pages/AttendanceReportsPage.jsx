@@ -19,8 +19,14 @@ const timeFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: COLOMBO_TIME_ZONE,
   hour: '2-digit',
   minute: '2-digit',
-  second: '2-digit',
-  hour12: true,
+  hour12: false,
+})
+
+const csvTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: COLOMBO_TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
 })
 
 function getCurrentMonth() {
@@ -169,9 +175,9 @@ function AttendanceReportsPage() {
           day.date,
           report.employee.fullName,
           report.employee.employeeId,
-          timeFormatter.format(new Date(session.checkIn)),
+          csvTimeFormatter.format(new Date(session.checkIn)),
           session.checkOut
-            ? timeFormatter.format(new Date(session.checkOut))
+            ? csvTimeFormatter.format(new Date(session.checkOut))
             : 'Open',
           session.checkOut
             ? `${session.durationHours} hours`

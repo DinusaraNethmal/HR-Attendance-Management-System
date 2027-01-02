@@ -248,18 +248,6 @@ The `Attendance` model stores:
 
 An employee may have multiple attendance records. A partial unique index prevents more than one open attendance session with a null check-out for one employee.
 
-## Screenshots
-
-Add application screenshots here after capturing them:
-
-- Login page
-- Admin dashboard
-- Employee management
-- Attendance reports
-- Employee dashboard
-- Attendance history
-- Change password
-
 ## Testing
 
 No automated test suite is currently included.
@@ -283,9 +271,6 @@ For automated testing, recommended tools include Jest or Vitest for unit/API tes
 
 ## Author
 
-- **Name:** Add your name
-- **GitHub:** Add your GitHub profile URL
+- **Name:** Dinusara Nethmal
+- **GitHub:** [Add your GitHub profile URL](https://github.com/DinusaraNethmal)
 
-## License
-
-Add the applicable project license.

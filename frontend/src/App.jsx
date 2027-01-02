@@ -1,13 +1,14 @@
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
 import ChangePasswordPage from './pages/ChangePasswordPage'
-import PlaceholderDashboard from './pages/PlaceholderDashboard'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import PasswordRequiredRoute from './components/auth/PasswordRequiredRoute'
 import DashboardLayout from './components/dashboard/DashboardLayout'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import EmployeeManagementPage from './pages/EmployeeManagementPage'
 import AttendanceReportsPage from './pages/AttendanceReportsPage'
+import EmployeeDashboardPage from './pages/EmployeeDashboardPage'
+import EmployeeAttendanceHistoryPage from './pages/EmployeeAttendanceHistoryPage'
 import useAuth from './context/useAuth'
 
 function App() {
@@ -59,15 +60,15 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route
             path="/employee/dashboard"
-            element={<PlaceholderDashboard title="Employee Dashboard" />}
+            element={<EmployeeDashboardPage />}
           />
           <Route
             path="/employee/attendance"
-            element={<PlaceholderDashboard title="My Attendance" />}
+            element={<EmployeeAttendanceHistoryPage />}
           />
           <Route
             path="/employee/history"
-            element={<PlaceholderDashboard title="Attendance History" />}
+            element={<EmployeeAttendanceHistoryPage />}
           />
         </Route>
       </Route>

@@ -114,12 +114,10 @@ const getTodaySessions = async (employeeId) => {
 const getHistory = async (employeeId, page, limit) => {
   await findActiveEmployee(employeeId);
 
-  const todayStart = getColomboTodayStart();
   const skip = (page - 1) * limit;
 
   const filter = {
     employeeId,
-    checkIn: { $lt: todayStart },
   };
 
   const [sessions, total] = await Promise.all([

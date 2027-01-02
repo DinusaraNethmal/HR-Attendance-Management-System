@@ -78,13 +78,7 @@ function EmployeeDashboardPage() {
       const previousRecords = historyResponse.sessions || []
 
       setTodaySessions(todayRecords)
-      setRecentSessions(
-        [...todayRecords, ...previousRecords].sort(
-          (left, right) =>
-            new Date(right.checkIn).getTime() -
-            new Date(left.checkIn).getTime(),
-        ),
-      )
+      setRecentSessions(previousRecords)
     } catch (requestError) {
       setError(requestError.message || 'Unable to load attendance records.')
     } finally {

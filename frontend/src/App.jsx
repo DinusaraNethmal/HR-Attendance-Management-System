@@ -63,10 +63,6 @@ function App() {
             element={<EmployeeDashboardPage />}
           />
           <Route
-            path="/employee/attendance"
-            element={<EmployeeAttendanceHistoryPage />}
-          />
-          <Route
             path="/employee/history"
             element={<EmployeeAttendanceHistoryPage />}
           />

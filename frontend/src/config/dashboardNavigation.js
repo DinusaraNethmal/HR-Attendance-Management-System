@@ -6,7 +6,6 @@ export const dashboardNavigation = {
   ],
   employee: [
     { label: 'Dashboard', path: '/employee/dashboard', icon: 'dashboard' },
-    { label: 'My Attendance', path: '/employee/attendance', icon: 'calendar' },
     { label: 'Attendance History', path: '/employee/history', icon: 'history' },
   ],
 }
@@ -16,6 +15,5 @@ export const pageTitles = {
   '/admin/employees': 'Employees',
   '/admin/reports': 'Attendance Reports',
   '/employee/dashboard': 'Employee Dashboard',
-  '/employee/attendance': 'My Attendance',
   '/employee/history': 'Attendance History',
 }

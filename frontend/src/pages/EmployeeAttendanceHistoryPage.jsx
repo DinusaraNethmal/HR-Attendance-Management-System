@@ -195,7 +195,7 @@ function EmployeeAttendanceHistoryPage() {
       <section>
         <h2 className="page-title">My Attendance</h2>
         <p className="page-description">
-          View your previous attendance records.
+          View all of your attendance records, including today.
         </p>
       </section>
 
